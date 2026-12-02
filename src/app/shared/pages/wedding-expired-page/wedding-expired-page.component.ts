@@ -5,6 +5,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
 import { ExpiredBannerComponent } from '../../components/expired-banner/expired-banner.component';
 import { InvitationCardComponent } from '../../components/invitation-card/invitation-card.component';
+import { INVITATION_MESSAGES } from '../../constants/invitation-messages';
+import { INVITATION_QUERY } from '../../constants/invitation-url';
 import { MODEL_IDENTITY } from '../../constants/model-identity';
 import { WEDDING_INFO } from '../../constants/wedding-info';
 import { InvitationStateService } from '../../services/invitation-state.service';
@@ -19,10 +21,11 @@ import { shouldShowExpiredInvitationPage } from '../../utils/confirmation-deadli
   styleUrl: './wedding-expired-page.component.css',
 })
 export class WeddingExpiredPageComponent implements OnInit {
+  readonly copy = INVITATION_MESSAGES.expired;
   readonly coupleName = WEDDING_INFO.couple.fullName;
   readonly deadline = WEDDING_INFO.confirmation.deadlineLabel;
   readonly inviteeName$ = inject(InvitationStateService).hostName$.pipe(
-    map((name) => name?.split(' ')[0] || 'Invitado'),
+    map((name) => name?.split(' ')[0] || INVITATION_MESSAGES.guestFallback),
   );
 
   invitationUrl = '';
@@ -51,8 +54,9 @@ export class WeddingExpiredPageComponent implements OnInit {
       });
 
     this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      const tokenParam = params[INVITATION_QUERY.token];
       const token =
-        (params['token'] as string | undefined) ??
+        (typeof tokenParam === 'string' ? tokenParam : undefined) ??
         this.invitationStateService.getToken() ??
         undefined;
 

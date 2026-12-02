@@ -18,16 +18,12 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { EntranceLetterComponent } from '../components/common/entrances/entrance-letter/entrance-letter.component';
 import { LoaderHeartComponent } from '../components/common/entrances/loader-heart/loader-heart.component';
-import { SplashMusicComponent } from '../components/ui/lottie/splash-music/splash-music.component';
 import { FooterComponent } from '../components/common/footer/footer.component';
+import { MIN_LOADER_MS, MAX_LOADER_MS } from '../constants/layout-timing';
 import { EntranceAnimation, WEDDING_INFO } from '../constants/wedding-info';
 import { BackgroundMusicService } from '../services/background-music.service';
 import { ModalFlowService } from '../services/modal-flow.service';
 import { ScrollLockService } from '../services/scroll-lock.service';
-
-const MIN_LOADER_MS = 2000;
-const MAX_LOADER_MS = 5000;
-const SPLASH_PAUSE_DELAY_MS = 300;
 
 @Component({
   standalone: true,
@@ -38,13 +34,11 @@ const SPLASH_PAUSE_DELAY_MS = 300;
     RouterModule,
     LoaderHeartComponent,
     EntranceLetterComponent,
-    SplashMusicComponent,
     FooterComponent,
   ],
 })
 export class LayoutComponent implements OnInit {
   @ViewChild('modalContent', { static: false }) modalContent!: ElementRef;
-  @ViewChild(SplashMusicComponent) splashComp!: SplashMusicComponent;
 
   isLoading = true;
   modalDismissed = false;
@@ -109,26 +103,7 @@ export class LayoutComponent implements OnInit {
 
     if (withMusic) {
       this.backgroundMusic.play();
-      return;
     }
-
-    this.later(SPLASH_PAUSE_DELAY_MS, () => {
-      this.splashComp?.pauseAnimation();
-    });
-  }
-
-  toggleMusic(): void {
-    const playing = this.backgroundMusic.toggle();
-    if (!this.splashComp) {
-      return;
-    }
-
-    if (playing) {
-      this.splashComp.playAnimation();
-      return;
-    }
-
-    this.splashComp.pauseAnimation();
   }
 
   triggerBounce(): void {

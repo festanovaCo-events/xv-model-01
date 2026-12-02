@@ -1,0 +1,21 @@
+<section class="m01-gifts">
+  <svg class="m01-gifts__mark" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M14 28h36v24H14z" />
+    <path d="M12 22h40v8H12z" />
+    <path d="M32 22v30" />
+    <path d="M32 22c-2.4-7.4-11-8.6-12.2-3.1-1 4.4 4.6 6.4 12.2 3.1z" />
+    <path d="M32 22c2.4-7.4 11-8.6 12.2-3.1 1 4.4-4.6 6.4-12.2 3.1z" />
+  </svg>
+  <h2 class="m01-script">{{ gifts.title }}</h2>
+  <p class="m01-gifts__text">{{ gifts.description }}</p>
+  <svg class="m01-gifts__bags" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M30 15h22l2 36H28z" />
+    <path d="M36 15v-1.2a5 5 0 0 1 10 0V15" />
+    <path d="M12 23h20l1.5 28H10.5z" />
+    <path d="M17 23v-1a4.2 4.2 0 0 1 8.4 0V23" />
+  </svg>
+  <p class="m01-gifts__store">{{ gifts.store }}</p>
+  <p class="m01-gifts__code">{{ gifts.codeLabel }}: {{ gifts.code }}</p>
+  <p class="m01-gifts__holder">{{ gifts.holder }}</p>
+  <a class="m01-button" [href]="gifts.url" target="_blank" rel="noopener">{{ gifts.buttonText }}</a>
+</section>

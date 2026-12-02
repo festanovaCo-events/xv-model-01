@@ -16,16 +16,16 @@ const LOTTIE_SOURCE_ARRAYS = [SOURCE_LOTTIE_RGBA, HOJAS_LOTTIE_RGBA];
 const THEME_COLOR_MAPS = {
   'starter-a': {
     hex: {
-      '#5C4A3A': '#5C4A3A',
-      '#5c4a3a': '#5C4A3A',
+      '#5C4A3A': '#D08B9A',
+      '#5c4a3a': '#D08B9A',
     },
     lottieHex: {
-      '#5C4A3A': '#5C4A3A',
-      '#5c4a3a': '#5C4A3A',
-      '#C6D7CF': '#8C735F',
-      '#c6d7cf': '#8C735F',
+      '#5C4A3A': '#D08B9A',
+      '#5c4a3a': '#D08B9A',
+      '#C6D7CF': '#E7B3C0',
+      '#c6d7cf': '#E7B3C0',
     },
-    lottiePrimary: SOURCE_LOTTIE_RGBA,
+    lottiePrimary: [0.81568627451, 0.545098039216, 0.603921568627, 1],
   },
   'starter-b': {
     hex: {

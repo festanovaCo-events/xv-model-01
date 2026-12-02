@@ -71,7 +71,7 @@ test('generateThemeAssets recolors Lottie JSON arrays and hex colors for the sel
   }
 });
 
-test('generateThemeAssets keeps the source color for starter-a', () => {
+test('generateThemeAssets recolors starter-a assets to the quince rose', () => {
   const root = mkdtempSync(path.join(tmpdir(), 'theme-assets-'));
   const lottie = {
     sc: '#5C4A3A',
@@ -89,7 +89,7 @@ test('generateThemeAssets keeps the source color for starter-a', () => {
       readFileSync(path.join(root, 'src/assets/generated/active/animations/heart.json'), 'utf8')
     );
 
-    assert.equal(generated.sc, '#5C4A3A');
+    assert.equal(generated.sc, '#D08B9A');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

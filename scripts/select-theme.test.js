@@ -74,8 +74,8 @@ test('writeThemeVarsCss writes palette tokens for the selected theme', () => {
     const generated = readFileSync(filePath, 'utf8');
 
     assert.match(generated, /AUTO-GENERATED/);
-    assert.match(generated, /--theme-primary:\s*#5C4A3A/);
-    assert.match(generated, /--theme-primary-soft:\s*#8C735F/);
+    assert.match(generated, /--theme-primary:\s*#D08B9A/);
+    assert.match(generated, /--theme-primary-soft:\s*#E7B3C0/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -101,7 +101,7 @@ test('updateSplashFallback writes the theme primarySoft into index.html', () => 
     updateSplashFallback('starter-a', root);
     const html = readFileSync(path.join(srcDir, 'index.html'), 'utf8');
 
-    assert.match(html, /background:var\(--theme-primary-soft, #8C735F\)/);
+    assert.match(html, /background:var\(--theme-primary-soft, #E7B3C0\)/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

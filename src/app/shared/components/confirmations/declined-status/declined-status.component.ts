@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { MODEL_01_INFO } from '../../../../constants/m01-info';
 
 @Component({
   selector: 'app-declined-status',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './declined-status.component.html',
 })
-export class DeclinedStatusComponent {}
+export class DeclinedStatusComponent {
+  readonly content = MODEL_01_INFO.rsvp.responded.declined;
+}

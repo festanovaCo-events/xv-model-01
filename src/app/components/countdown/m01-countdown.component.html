@@ -1,0 +1,24 @@
+<section class="m01-countdown">
+  <p class="m01-script m01-countdown__label">{{ copy.label }}</p>
+  <div class="m01-countdown__box">
+    <div class="m01-countdown__cell">
+      <span class="m01-countdown__value">{{ parts.days }}</span>
+      <span class="m01-countdown__unit">{{ copy.units.days }}</span>
+    </div>
+    <span class="m01-countdown__sep" aria-hidden="true">:</span>
+    <div class="m01-countdown__cell">
+      <span class="m01-countdown__value">{{ parts.hours }}</span>
+      <span class="m01-countdown__unit">{{ copy.units.hours }}</span>
+    </div>
+    <span class="m01-countdown__sep" aria-hidden="true">:</span>
+    <div class="m01-countdown__cell">
+      <span class="m01-countdown__value">{{ parts.minutes }}</span>
+      <span class="m01-countdown__unit">{{ copy.units.minutes }}</span>
+    </div>
+    <span class="m01-countdown__sep" aria-hidden="true">:</span>
+    <div class="m01-countdown__cell">
+      <span class="m01-countdown__value">{{ parts.seconds }}</span>
+      <span class="m01-countdown__unit">{{ copy.units.seconds }}</span>
+    </div>
+  </div>
+</section>

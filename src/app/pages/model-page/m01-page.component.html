@@ -1,0 +1,28 @@
+<div class="m01-page">
+  <app-m01-hero />
+  <app-m01-player />
+  <app-m01-family />
+  <app-m01-calendar />
+  <app-m01-events />
+  <app-m01-itinerary />
+  <app-m01-portrait [src]="info.photos.seated" [alt]="info.photos.seatedAlt" frame="inset" />
+  <app-m01-countdown />
+  <app-m01-dress-code />
+  <app-m01-portrait [src]="info.photos.bouquet" [alt]="info.photos.bouquetAlt" />
+  <app-m01-gifts />
+  <app-m01-rsvp />
+  <app-m01-thanks />
+</div>
+
+<app-modal [show]="showConfirmationGuide" (close)="closeGuide()">
+  <div class="m01-guide">
+    <h2 class="m01-guide__title">{{ info.guide.title }}</h2>
+    <p class="m01-guide__text">{{ info.guide.body }}</p>
+    <button type="button" class="m01-button" (click)="openConfirmation()">
+      {{ info.guide.confirm }}
+    </button>
+    <button type="button" class="m01-guide__later" (click)="closeGuide()">
+      {{ info.guide.later }}
+    </button>
+  </div>
+</app-modal>

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MODEL_IDENTITY } from './shared/constants/model-identity';
+import { WEDDING_INFO } from './shared/constants/wedding-info';
 import { ACTIVE_THEME } from './shared/themes/active-theme';
 import { applyThemeStyleProperties } from './shared/themes/theme-utils';
 
@@ -15,6 +16,7 @@ export class AppComponent implements OnInit {
   title = MODEL_IDENTITY.packageName;
 
   ngOnInit(): void {
+    document.title = WEDDING_INFO.documentTitle;
     applyThemeStyleProperties(ACTIVE_THEME, document.documentElement);
   }
 }

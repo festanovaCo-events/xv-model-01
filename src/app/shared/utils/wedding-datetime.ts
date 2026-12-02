@@ -112,6 +112,58 @@ export function instagramExploreUrl(hashtag: string): string {
   return `https://www.instagram.com/explore/tags/${encodeURIComponent(tag)}/`;
 }
 
+const WEEK_STARTS_MONDAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+export interface CalendarCell {
+  day: number | null;
+  isEvent: boolean;
+}
+
+export interface MonthCalendar {
+  month: string;
+  dayOfWeek: string;
+  day: string;
+  year: string;
+  weekdayLabels: readonly string[];
+  weeks: CalendarCell[][];
+}
+
+export function buildMonthCalendar(iso: string): MonthCalendar {
+  const parts = readZonedParts(iso);
+  const month = String(parts.month).padStart(2, '0');
+  const firstIso = `${parts.year}-${month}-01T12:00:00-05:00`;
+  const weekday = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIME_ZONE,
+    weekday: 'short',
+  }).format(new Date(firstIso));
+  const leadingBlanks = Math.max(0, WEEK_STARTS_MONDAY.indexOf(weekday));
+  const totalDays = new Date(Date.UTC(parts.year, parts.month, 0)).getUTCDate();
+  const cells: CalendarCell[] = [];
+
+  for (let index = 0; index < leadingBlanks; index += 1) {
+    cells.push({ day: null, isEvent: false });
+  }
+
+  for (let day = 1; day <= totalDays; day += 1) {
+    cells.push({ day, isEvent: day === parts.day });
+  }
+
+  while (cells.length % 7 !== 0) {
+    cells.push({ day: null, isEvent: false });
+  }
+
+  const weeks: CalendarCell[][] = [];
+  for (let index = 0; index < cells.length; index += 7) {
+    weeks.push(cells.slice(index, index + 7));
+  }
+
+  return {
+    ...formatModelDate(iso),
+    weekdayLabels: ['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'],
+    weeks,
+  };
+}
+
 function capitalize(value: string): string {
   if (!value) {
     return value;

@@ -35,7 +35,33 @@ export class BackgroundMusicService {
     }
 
     this.play();
-    return true;
+    return this.playing;
+  }
+
+  subscribeProgress(listener: (ratio: number) => void): () => void {
+    this.ensureAudio();
+    const audio = this.audio;
+    if (!audio) {
+      listener(0);
+      return () => undefined;
+    }
+
+    const emit = () => {
+      listener(audio.duration ? audio.currentTime / audio.duration : 0);
+    };
+
+    audio.addEventListener('timeupdate', emit);
+    audio.addEventListener('loadedmetadata', emit);
+    audio.addEventListener('play', emit);
+    audio.addEventListener('pause', emit);
+    emit();
+
+    return () => {
+      audio.removeEventListener('timeupdate', emit);
+      audio.removeEventListener('loadedmetadata', emit);
+      audio.removeEventListener('play', emit);
+      audio.removeEventListener('pause', emit);
+    };
   }
 
   private ensureAudio(): void {

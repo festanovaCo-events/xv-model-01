@@ -4,25 +4,50 @@ import {
   formatBannerDate,
   formatEventDateLabel,
   formatLongDate,
+  formatModelTime,
   instagramExploreUrl,
   toGoogleCalendarStamp,
 } from '../utils/wedding-datetime';
 
-const HUSBAND_NAME = 'Alex';
-const WIFE_NAME = 'Sam';
-const HASHTAG = `#${HUSBAND_NAME}&${WIFE_NAME}`;
+const CELEBRANT = 'Paola Sofía';
+const HASHTAG = '#PaolaSofia';
 const CALENDAR_DETAILS = 'Te esperamos en este momento especial.';
+const EVENT_DAY = '2026-09-26';
+const COUNTDOWN_START = '2027-09-26T14:00:00-05:00';
 
-const CEREMONY_START = '2026-09-12T17:00:00-05:00';
-const CEREMONY_END = '2026-09-12T18:00:00-05:00';
-const PARTY_START = '2026-09-12T19:30:00-05:00';
-const PARTY_END = '2026-09-12T23:00:00-05:00';
-const CONFIRMATION_DEADLINE = '2026-11-20T23:59:59-05:00';
+const CEREMONY_START = at('14:00:00');
+const CEREMONY_END = at('15:30:00');
+const PARTY_START = at('15:30:00');
+const PARTY_END = at('23:00:00');
+const CONFIRMATION_DEADLINE = '2026-09-20T23:59:59-05:00';
 
-const CEREMONY_PLACE = 'Lugar de la ceremonia';
-const CEREMONY_ADDRESS = 'Dirección de la ceremonia';
-const PARTY_PLACE = 'Lugar de la fiesta';
-const PARTY_ADDRESS = 'Dirección de la fiesta';
+const CEREMONY_PLACE_LINES = [
+  'Templo y Convento de San',
+  'Agustín Atotonilco el',
+  'Grande',
+] as const;
+const CEREMONY_ADDRESS_LINES = [
+  'Lic. Jorge Viesca Palma S/N, Centro, 43300',
+  'Atotonilco el Grande',
+] as const;
+const PARTY_PLACE_LINES = ['Salón & Spa Los Arcos'] as const;
+const PARTY_ADDRESS_LINES = [
+  'Cuauhtémoc Garduño, Chichipico, Atotonilco el',
+  'Grande, Hgo.',
+] as const;
+const CEREMONY_PLACE = CEREMONY_PLACE_LINES.join(' ');
+const CEREMONY_ADDRESS = CEREMONY_ADDRESS_LINES.join(' ');
+const PARTY_PLACE = PARTY_PLACE_LINES.join(' ');
+const PARTY_ADDRESS = PARTY_ADDRESS_LINES.join(' ');
+const GIFT_URL = 'https://mesaderegalos.liverpool.com.mx/milistaderegalos/239348';
+
+export type ItineraryIcon = 'church' | 'door' | 'meal' | 'waltz' | 'dance';
+
+export interface ItineraryStop {
+  icon: ItineraryIcon;
+  label: string;
+  time: string;
+}
 
 /** Entrada: 'letter' abre una carta al hacer clic; 'heart' usa el loader del corazón. */
 export type EntranceAnimation = 'heart' | 'letter';
@@ -31,9 +56,17 @@ function entranceAnimation(): EntranceAnimation {
   return 'letter';
 }
 
+function at(time: string): string {
+  return `${EVENT_DAY}T${time}-05:00`;
+}
+
+function mapsUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
 function calendarUrl(title: string, startsAt: string, endsAt: string, location: string): string {
   return buildGoogleCalendarUrl({
-    title: `Boda de ${HUSBAND_NAME} y ${WIFE_NAME} (${title})`,
+    title: `XV años de ${CELEBRANT} (${title})`,
     startsAt,
     endsAt,
     location,
@@ -41,13 +74,38 @@ function calendarUrl(title: string, startsAt: string, endsAt: string, location: 
   });
 }
 
+const ITINERARY: readonly ItineraryStop[] = [
+  { icon: 'church', label: 'Celebración religiosa', time: formatModelTime(CEREMONY_START) },
+  { icon: 'door', label: 'Recepción', time: formatModelTime(PARTY_START) },
+  { icon: 'meal', label: 'Comida', time: formatModelTime(at('18:00:00')) },
+  { icon: 'waltz', label: 'Vals', time: formatModelTime(at('19:00:00')) },
+  { icon: 'dance', label: 'Baile', time: formatModelTime(at('20:00:00')) },
+];
+
 export const WEDDING_INFO = {
   entrance: entranceAnimation(),
+  documentTitle: `Invitación de ${CELEBRANT}`,
+
+  welcome: {
+    kicker: 'Bienvenidos',
+    heartTitleLead: 'Bienvenidos a la invitación de',
+    preparing: 'Preparando tu invitación',
+    tapToOpen: 'Toca para abrir',
+    musicNote: 'La música de fondo es parte de la experiencia',
+    enterWithMusic: 'INGRESAR CON MÚSICA',
+    enterWithoutMusic: 'INGRESAR SIN MÚSICA',
+    openLabel: 'Abrir la invitación',
+    nameSeparator: '&',
+  },
+
+  credits: {
+    line: 'Desarrollado por AdCarryStudios 🚀',
+  },
 
   couple: {
-    husbandName: HUSBAND_NAME,
-    wifeName: WIFE_NAME,
-    fullName: `${HUSBAND_NAME} & ${WIFE_NAME}`,
+    husbandName: '',
+    wifeName: CELEBRANT,
+    fullName: CELEBRANT,
     hashtag: HASHTAG,
   },
 
@@ -57,8 +115,9 @@ export const WEDDING_INFO = {
   },
 
   dates: {
-    bannerDate: formatBannerDate(CEREMONY_START),
+    bannerDate: formatBannerDate(COUNTDOWN_START),
     weddingDate: CEREMONY_START,
+    countdownDate: COUNTDOWN_START,
     ceremonyDate: formatEventDateLabel(CEREMONY_START),
     partyDate: formatEventDateLabel(PARTY_START),
     ceremonyDateTimeISO: toGoogleCalendarStamp(CEREMONY_START),
@@ -68,32 +127,51 @@ export const WEDDING_INFO = {
   },
 
   quote: {
-    text: 'Una frase de la pareja va aquí.',
+    text: 'Con la bendición de Dios y el amor de mi familia, me siento feliz por llegar a esta etapa de mi vida en la que deseo que me acompañes a empezar un nuevo camino.',
   },
 
   events: {
     ceremony: {
-      title: 'Ceremonia',
+      title: 'Misa',
+      time: formatModelTime(CEREMONY_START),
       place: CEREMONY_PLACE,
+      placeLines: CEREMONY_PLACE_LINES,
       address: CEREMONY_ADDRESS,
-      location: 'Dirección de la ceremonia',
+      addressLines: CEREMONY_ADDRESS_LINES,
+      location: CEREMONY_ADDRESS,
       date: formatEventDateLabel(CEREMONY_START),
       startsAt: CEREMONY_START,
       endsAt: CEREMONY_END,
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bogota',
-      calendarUrl: calendarUrl('Ceremonia', CEREMONY_START, CEREMONY_END, `${CEREMONY_PLACE}, ${CEREMONY_ADDRESS}`),
+      mapsUrl: mapsUrl(`${CEREMONY_PLACE}, ${CEREMONY_ADDRESS}`),
+      calendarUrl: calendarUrl('Misa', CEREMONY_START, CEREMONY_END, `${CEREMONY_PLACE}, ${CEREMONY_ADDRESS}`),
     },
     party: {
-      title: 'Fiesta',
+      title: 'Recepción',
+      time: formatModelTime(PARTY_START),
       place: PARTY_PLACE,
+      placeLines: PARTY_PLACE_LINES,
       address: PARTY_ADDRESS,
-      location: 'Dirección de la fiesta',
+      addressLines: PARTY_ADDRESS_LINES,
+      location: PARTY_ADDRESS,
       date: formatEventDateLabel(PARTY_START),
       startsAt: PARTY_START,
       endsAt: PARTY_END,
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bogota',
-      calendarUrl: calendarUrl('Fiesta', PARTY_START, PARTY_END, `${PARTY_PLACE}, ${PARTY_ADDRESS}`),
+      mapsUrl: mapsUrl(`${PARTY_PLACE}, ${PARTY_ADDRESS}`),
+      calendarUrl: calendarUrl('Recepción', PARTY_START, PARTY_END, `${PARTY_PLACE}, ${PARTY_ADDRESS}`),
     },
+  },
+
+  itinerary: ITINERARY,
+
+  family: {
+    intro: 'Acompáñame en este día tan especial junto a:',
+    parentsTitle: 'Mis padres',
+    parents: ['Sebastian Gonzales Arnez', 'Nayeli Torrez Claros'],
+    godparentsTitle: 'Mis padrinos',
+    godparents: ['Zinedine Flores Indra', 'Cindy Lopez Acuña'],
+    join: '&',
+    closingLead: 'A festejar mis',
+    closingAccent: 'XV años',
   },
 
   music: {
@@ -111,8 +189,20 @@ export const WEDDING_INFO = {
 
   sections: {
     gifts: {
-      title: 'Regalos',
-      description: 'El texto de la sección de regalos va aquí.',
+      title: 'Sugerencia de regalo',
+      description:
+        'El mejor regalo es tu presencia, pero si deseas tener un detalle conmigo, te dejo esta opción:',
+      store: 'Liverpool',
+      codeLabel: 'Código',
+      code: '239348',
+      holder: 'Nayeli Torrez Claros',
+      buttonText: 'Ver mesa',
+      url: GIFT_URL,
+    },
+    dressCode: {
+      title: 'Código de vestimenta',
+      code: 'Formal',
+      note: 'Con mucho cariño les pedimos evitar el color rosa que está reservado para la quinceañera.',
     },
     instagram: {
       title: 'Fotos del día',

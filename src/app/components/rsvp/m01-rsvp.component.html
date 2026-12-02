@@ -1,0 +1,28 @@
+@if (view$ | async; as view) {
+  <section class="m01-rsvp">
+    @if (view.isConfirmed) {
+      <app-confirmation-status [invitationData]="view.invitationData" />
+    } @else if (view.isDeclined) {
+      <app-declined-status />
+    } @else if (view.error) {
+      <app-error-status />
+    } @else {
+      <svg class="m01-rsvp__mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="10" y="14" width="44" height="38" rx="4" />
+        <path d="M10 24h44" />
+        <path d="M22 10v8M42 10v8" />
+        <path d="M32 46.5s-6.4-4-6.4-8.2a3.7 3.7 0 0 1 6.4-2.3 3.7 3.7 0 0 1 6.4 2.3c0 4.2-6.4 8.2-6.4 8.2z" />
+      </svg>
+      <h2 class="m01-script">{{ info.title }}</h2>
+      <p class="m01-rsvp__text">
+        {{ info.text }}
+        <strong>{{ weddingInfo.confirmation.deadlineLabel }}</strong>
+      </p>
+      <button type="button" class="m01-button" (click)="openConfirmation()">
+        {{ info.buttonText }}
+      </button>
+    }
+  </section>
+}
+
+<app-confirmation-modal-host [show]="isConfirmationModalVisible" (close)="closeConfirmationModal()" />

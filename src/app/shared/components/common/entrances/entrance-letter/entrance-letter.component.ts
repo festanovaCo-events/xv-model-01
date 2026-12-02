@@ -8,9 +8,7 @@ import {
   trigger,
 } from '@angular/animations';
 import { WEDDING_INFO } from '../../../../constants/wedding-info';
-
-type LetterPhase = 'sealed' | 'open';
-type NudgeState = 'idle' | 'shake';
+import { LetterPhase, NudgeState } from '../../../../interfaces/entrance-letter.interface';
 
 @Component({
   selector: 'app-entrance-letter',
@@ -51,19 +49,26 @@ export class EntranceLetterComponent {
 
   phase: LetterPhase = 'sealed';
   nudge: NudgeState = 'idle';
+  readonly copy = WEDDING_INFO.welcome;
   readonly dateLabel = WEDDING_INFO.dates.bannerDate;
   readonly reduceMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  get visibleNames(): string[] {
+    return [this.wifeName, this.husbandName]
+      .map((name) => name.trim())
+      .filter((name) => name.length > 0);
+  }
+
   get hint(): string {
     if (this.phase === 'open') {
-      return 'La música de fondo es parte de la experiencia';
+      return this.copy.musicNote;
     }
     if (!this.ready) {
-      return 'Preparando tu invitación';
+      return this.copy.preparing;
     }
-    return 'Toca para abrir';
+    return this.copy.tapToOpen;
   }
 
   open(): void {

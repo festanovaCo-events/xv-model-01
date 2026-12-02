@@ -1,6 +1,8 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { INVITATION_MESSAGES } from '../../constants/invitation-messages';
+import { INVITATION_QUERY } from '../../constants/invitation-url';
 
 @Component({
   selector: 'app-invitation-card',
@@ -10,8 +12,8 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   styleUrl: './invitation-card.component.css',
 })
 export class InvitationCardComponent implements OnChanges {
-  /** URL absoluta de la invitación (con token). Se abre en iframe con preview=1. */
   @Input() invitationUrl = '';
+  readonly copy = INVITATION_MESSAGES.preview;
 
   isOpen = false;
   /** Hasta un clic, una capa tapa el iframe para que el scroll sea de la página. */
@@ -48,11 +50,11 @@ export class InvitationCardComponent implements OnChanges {
 
     try {
       const parsed = new URL(url, window.location.origin);
-      parsed.searchParams.set('preview', '1');
+      parsed.searchParams.set(INVITATION_QUERY.preview, INVITATION_QUERY.previewOn);
       return parsed.toString();
     } catch {
       const separator = url.includes('?') ? '&' : '?';
-      return `${url}${separator}preview=1`;
+      return `${url}${separator}${INVITATION_QUERY.preview}=${INVITATION_QUERY.previewOn}`;
     }
   }
 }

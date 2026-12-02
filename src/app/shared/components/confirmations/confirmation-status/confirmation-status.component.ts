@@ -1,27 +1,26 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
+import { MODEL_01_INFO } from '../../../../constants/m01-info';
+import type { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
+import {
+  confirmedGuestNamesFromInvitation,
+  formatGuestIndex,
+} from '../../../utils/invitation-guests';
 
 @Component({
   selector: 'app-confirmation-status',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './confirmation-status.component.html',
 })
 export class ConfirmationStatusComponent {
   @Input() invitationData: InvitationInfoResponse | null = null;
 
+  readonly content = MODEL_01_INFO.rsvp.responded.confirmed;
+
   get confirmedGuestNames(): string[] {
-    if (!this.invitationData) {
-      return [];
-    }
+    return confirmedGuestNamesFromInvitation(this.invitationData);
+  }
 
-    const { invitation } = this.invitationData.data;
-
-    if (invitation.guests?.length > 0) {
-      return invitation.guests.map((guest) => guest.name);
-    }
-
-    return invitation.name ? [invitation.name] : [];
+  guestIndex(value: number): string {
+    return formatGuestIndex(value);
   }
 }

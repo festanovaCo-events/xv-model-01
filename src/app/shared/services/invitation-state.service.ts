@@ -2,12 +2,12 @@ import { Inject, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { catchError, finalize, map, switchMap, tap } from 'rxjs/operators';
 import { INVITATION_MESSAGES } from '../constants/invitation-messages';
+import { invitationStatusView } from '../domain/invitation-status';
 import {
   AcceptInvitationResponse,
   DeclineInvitationResponse,
   InvitationInfoResponse,
   InvitationStatus,
-  invitationStatusView,
 } from '../interfaces/invitation.interface';
 import { INVITATION_API, InvitationApi } from './invitation-api';
 

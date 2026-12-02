@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "ngx-toastr/toastr";
 @import "./theme-vars.generated.css";
-@import "./styles/model.css";
+@import "./styles/model-01.css";
 
 @font-face {
   font-family: 'Open Sans';
@@ -29,6 +29,22 @@
   src: url('./assets/fonts/GreatVibes-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./assets/fonts/CormorantGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./assets/fonts/CormorantGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 

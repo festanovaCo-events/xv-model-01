@@ -1,0 +1,22 @@
+<section class="m01-family">
+  <p class="m01-family__intro">{{ family.intro }}</p>
+
+  <h2>{{ family.parentsTitle }}</h2>
+  @for (name of family.parents; track name; let last = $last) {
+    <p class="m01-family__name">{{ name }}</p>
+    @if (!last) {
+      <p class="m01-family__join">{{ family.join }}</p>
+    }
+  }
+
+  <h2>{{ family.godparentsTitle }}</h2>
+  @for (name of family.godparents; track name; let last = $last) {
+    <p class="m01-family__name">{{ name }}</p>
+    @if (!last) {
+      <p class="m01-family__join">{{ family.join }}</p>
+    }
+  }
+
+  <p class="m01-family__lead">{{ family.closingLead }}</p>
+  <p class="m01-family__accent">{{ family.closingAccent }}</p>
+</section>

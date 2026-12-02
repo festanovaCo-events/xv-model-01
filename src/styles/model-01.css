@@ -1,0 +1,1489 @@
+/*
+ * Shell como wedding-model-03/04/05:
+ * 100% en móvil, tope 1280px, footer alineado al mismo ancho.
+ * Breakpoints de contenido: 768px y 1024px.
+ */
+
+html:has(.m01-page) {
+  --m01-script: "Great Vibes", cursive;
+  --m01-sans: "Open Sans", sans-serif;
+  --m01-rose: #c56e84;
+  --m01-rose-deep: #d08b9a;
+  --m01-pink: #e7b3c0;
+  --m01-calendar: #e48893;
+  --m01-ink: #4e3b40;
+  --m01-muted: #8d7478;
+  background: var(--m01-pink);
+  overflow-x: clip;
+}
+
+app-m01-page,
+.m01-page > *,
+html:has(.m01-page) app-footer {
+  display: block;
+}
+
+.m01-page {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--m01-ink);
+  font-family: var(--m01-sans);
+  text-align: center;
+}
+
+html:has(.m01-page) app-footer > footer {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.m01-script {
+  margin: 0;
+  font-family: var(--m01-script);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--m01-rose);
+}
+
+.m01-kicker,
+.m01-button,
+.m01-player__title,
+.m01-family h2,
+.m01-family__name,
+.m01-family__accent,
+.m01-itinerary__label,
+.m01-gifts__store,
+.m01-gifts__code,
+.m01-thanks__kicker,
+.m01-dress__code,
+.m01-calendar__month,
+.m01-calendar__label,
+.m01-countdown__unit {
+  font-family: "Open Sans", sans-serif;
+}
+
+.m01-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: #d08b9a;
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 0.55rem 1.15rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.m01-button:hover {
+  background: #c47b8c;
+}
+
+.m01-button:focus-visible,
+.m01-player__play:focus-visible {
+  outline: 2px solid #c56e84;
+  outline-offset: 3px;
+}
+
+.m01-hero__photo,
+.m01-portrait img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.m01-hero__photo {
+  aspect-ratio: 3 / 4;
+  object-position: center center;
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 82%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 82%);
+}
+
+.m01-hero__intro,
+.m01-player,
+.m01-family,
+.m01-itinerary,
+.m01-countdown,
+.m01-dress,
+.m01-gifts,
+.m01-rsvp,
+.m01-thanks {
+  text-align: center;
+}
+
+.m01-hero {
+  container-type: inline-size;
+}
+
+.m01-hero__intro {
+  position: relative;
+  margin-top: -28%;
+  padding: 0 1.35rem 0.4rem;
+}
+
+.m01-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: #8d7478;
+}
+
+.m01-hero .m01-kicker {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.05rem, 2.6cqw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  line-height: 1;
+  color: #b17f8e;
+}
+
+.m01-hero__name {
+  margin-top: 0.85rem;
+  font-size: clamp(3rem, 9cqw, 4.6rem);
+  line-height: 0.95;
+  color: #b17f8e;
+}
+
+.m01-hero__quote {
+  max-width: 16rem;
+  margin: 0.85rem auto 0;
+  font-family: "Open Sans Light", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.11em;
+  line-height: 1.75;
+  text-transform: uppercase;
+  color: #8a7276;
+}
+
+.m01-player {
+  position: relative;
+  padding: 2.65rem 0.6rem 1.35rem;
+}
+
+.m01-player__frame {
+  position: relative;
+  width: min(100%, 20.5rem);
+  margin: 0 auto;
+  padding: 0.15rem 0.35rem 0.15rem;
+}
+
+.m01-player__oval {
+  position: relative;
+  z-index: 1;
+  width: 76%;
+  aspect-ratio: 3 / 3.85;
+  margin: 0 auto;
+  padding: 0.55rem;
+  border: 2px solid #e4b3c2;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.m01-player__oval img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+.m01-player__title {
+  margin: 1.15rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: #8d7478;
+}
+
+.m01-player__track {
+  position: relative;
+  width: min(12.4rem, 68%);
+  height: 3px;
+  margin: 0.95rem auto 0;
+  border-radius: 999px;
+  background: #f3d5dc;
+}
+
+.m01-player__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--ratio, 0) * 100%);
+  border-radius: inherit;
+  background: #e08b9e;
+}
+
+.m01-player__knob {
+  position: absolute;
+  top: 50%;
+  left: clamp(0.28rem, calc(var(--ratio, 0) * 100%), calc(100% - 0.28rem));
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: #e08b9e;
+  transform: translate(-50%, -50%);
+}
+
+.m01-player__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  margin-top: 0.8rem;
+  color: #e08b9e;
+}
+
+.m01-player__glyph {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+}
+
+.m01-player__glyph svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.m01-player__play {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 0;
+  border-radius: 50%;
+  background: #e08b9e;
+  color: #fff;
+  cursor: pointer;
+}
+
+.m01-player__play svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.m01-family {
+  width: min(23.5rem, 100%);
+  margin: 0 auto;
+  padding: 1.55rem 1.2rem 2.95rem;
+}
+
+.m01-family__intro {
+  max-width: 15.6rem;
+  margin: 0 auto;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #3d3c3a;
+}
+
+.m01-family h2 {
+  margin: 0.42rem 0 0.12rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  text-indent: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #3d3c3a;
+}
+
+.m01-family__name,
+.m01-family__join {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #c08496;
+}
+
+.m01-family__join {
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+.m01-family__lead {
+  margin: 0.48rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #3d3c3a;
+}
+
+.m01-family__accent {
+  margin: 0.08rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #c08496;
+}
+
+.m01-calendar {
+  width: min(23.5rem, calc(100% - 0.85rem));
+  margin: 0.15rem auto 2rem;
+  padding: 2.85rem 0.7rem 5.6rem;
+  border-radius: 999px 999px 0 0;
+  background: var(--m01-calendar);
+  color: #fff;
+  text-align: center;
+}
+
+.m01-calendar__month,
+.m01-calendar__label {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  text-transform: uppercase;
+}
+
+.m01-calendar__date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 0.85rem auto 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.m01-calendar__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  width: 4.15rem;
+}
+
+.m01-calendar__side span:not(.m01-calendar__rule) {
+  white-space: nowrap;
+}
+
+.m01-calendar__rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.m01-calendar__date strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 3.85rem;
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+}
+
+.m01-calendar__script {
+  margin-top: 2.35rem;
+  font-size: 2.45rem;
+  color: #fff;
+}
+
+.m01-calendar__label {
+  margin-top: 0.55rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+}
+
+.m01-calendar__weekdays,
+.m01-calendar__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: min(18.6rem, 94%);
+  margin: 0 auto;
+}
+
+.m01-calendar__weekdays {
+  margin-top: 1.65rem;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.m01-calendar__week {
+  margin-top: 0.85rem;
+}
+
+.m01-calendar__day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 1.55rem;
+  margin: 0 auto;
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.m01-calendar__heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 1.7rem;
+  height: 1.5rem;
+  transform: translate(-50%, -47%);
+  pointer-events: none;
+}
+
+.m01-calendar__day.is-event {
+  z-index: 1;
+}
+
+.m01-events {
+  padding: 2.2rem 1.35rem 1.6rem;
+  text-align: center;
+}
+
+.m01-events article + article {
+  margin-top: 2.35rem;
+}
+
+.m01-events__mark,
+.m01-itinerary__icon svg,
+.m01-dress__icons svg,
+.m01-gifts__mark,
+.m01-gifts__bags,
+.m01-rsvp__mark {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m01-events__mark {
+  display: block;
+  width: 2.85rem;
+  height: 3.2rem;
+  margin: 0 auto;
+  color: #c9899a;
+}
+
+.m01-events__mark--glasses {
+  width: 3.6rem;
+  height: 2.55rem;
+}
+
+.m01-events__mark .is-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.m01-gifts__mark,
+.m01-gifts__bags,
+.m01-rsvp__mark,
+.m01-thanks__heart {
+  display: block;
+  margin-inline: auto;
+}
+
+.m01-gifts__mark,
+.m01-gifts__bags,
+.m01-rsvp__mark {
+  stroke-width: 2.15;
+}
+
+.m01-gifts__mark,
+.m01-rsvp__mark {
+  width: 2.35rem;
+  height: 2.35rem;
+  color: #c56e84;
+}
+
+.m01-gifts__bags {
+  width: 2.15rem;
+  height: 2.15rem;
+  margin-top: 1.15rem;
+  color: #c56e84;
+}
+
+.m01-thanks__heart {
+  width: 1.85rem;
+  height: 1.85rem;
+  fill: #c56e84;
+}
+
+.m01-events h2 {
+  margin-top: 0.15rem;
+  font-size: 3.05rem;
+  color: #c9899a;
+}
+
+.m01-dress h2 {
+  font-size: 2.55rem;
+}
+
+.m01-gifts h2,
+.m01-rsvp h2 {
+  margin-top: 0.2rem;
+  font-size: 2.85rem;
+}
+
+.m01-events__time {
+  margin: 0.45rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.045em;
+  line-height: 1;
+  color: #3c3134;
+}
+
+.m01-events__place {
+  margin: 0.55rem auto 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  line-height: 1.28;
+  text-transform: uppercase;
+  color: #3c3134;
+}
+
+.m01-events__place span,
+.m01-events__address span {
+  display: block;
+}
+
+.m01-events__address {
+  margin: 0.4rem auto 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: #4d4044;
+}
+
+.m01-events .m01-button {
+  gap: 0.4rem;
+  margin-top: 1.05rem;
+  padding: 0.68rem 1.15rem;
+  background: #d0909c;
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+}
+
+.m01-events .m01-button:hover {
+  background: #c17f8d;
+}
+
+.m01-events__pin {
+  width: 0.82rem;
+  height: 0.82rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m01-itinerary {
+  --m01-itinerary-rose: #c25f78;
+  --m01-itinerary-gap: 1.45rem;
+  padding: 1.8rem 1.15rem 1.2rem;
+}
+
+.m01-itinerary__title {
+  margin: 0;
+}
+
+.m01-itinerary__title .m01-script {
+  display: block;
+  font-size: 3.05rem;
+  line-height: 0.82;
+  color: var(--m01-itinerary-rose);
+}
+
+.m01-itinerary__connector {
+  display: block;
+  margin: 0.28rem 0 0.12rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.02rem;
+  letter-spacing: 0.42em;
+  line-height: 1;
+  text-indent: 0.42em;
+  color: var(--m01-itinerary-rose);
+}
+
+.m01-itinerary__accent {
+  font-size: 2.75rem;
+}
+
+.m01-itinerary__track {
+  display: grid;
+  gap: var(--m01-itinerary-gap);
+  width: min(22rem, 100%);
+  margin: 1.7rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m01-itinerary__stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0.55rem minmax(0, 1fr);
+  grid-template-areas: "icon dot copy";
+  align-items: center;
+  column-gap: 0.72rem;
+}
+
+.m01-itinerary__stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 1.5px;
+  height: calc(100% + var(--m01-itinerary-gap));
+  background: var(--m01-itinerary-rose);
+  transform: translateX(-50%);
+}
+
+.m01-itinerary__icon {
+  display: grid;
+  grid-area: icon;
+  justify-self: end;
+  color: var(--m01-itinerary-rose);
+}
+
+.m01-itinerary__dot {
+  grid-area: dot;
+  justify-self: center;
+  z-index: 1;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--m01-itinerary-rose);
+}
+
+.m01-itinerary__copy {
+  grid-area: copy;
+  justify-self: start;
+  text-align: left;
+}
+
+.m01-itinerary__stop--flip {
+  grid-template-areas: "copy dot icon";
+}
+
+.m01-itinerary__stop--flip .m01-itinerary__icon {
+  justify-self: start;
+}
+
+.m01-itinerary__stop--flip .m01-itinerary__copy {
+  justify-self: end;
+  text-align: right;
+}
+
+.m01-itinerary__icon svg {
+  width: 2.45rem;
+  height: 2.45rem;
+  stroke-width: 1.65;
+}
+
+.m01-itinerary__label {
+  display: block;
+  max-width: 7.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  line-height: 1.28;
+  text-transform: uppercase;
+  color: #3a3033;
+}
+
+.m01-itinerary__time {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: var(--m01-itinerary-rose);
+  text-transform: lowercase;
+}
+
+.m01-portrait--inset {
+  width: min(40rem, calc(100% - 2.4rem));
+  margin: 0.6rem auto 0.4rem;
+}
+
+.m01-portrait img {
+  aspect-ratio: 4 / 5;
+  object-position: center 20%;
+}
+
+.m01-portrait--inset img {
+  aspect-ratio: 4 / 3;
+  object-position: center 30%;
+}
+
+.m01-countdown {
+  padding: 1.3rem 1.15rem 0.4rem;
+}
+
+.m01-countdown__label {
+  font-size: 2.3rem;
+}
+
+.m01-countdown__box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  width: min(22rem, 100%);
+  margin: 0.45rem auto 0;
+  padding: 0.8rem 0.35rem 0.7rem;
+  border: 1px solid #e7c5cd;
+  border-radius: 10px;
+}
+
+.m01-countdown__value {
+  display: block;
+  font-family: "Open Sans Light", sans-serif;
+  font-size: 1.65rem;
+  letter-spacing: 0.06em;
+}
+
+.m01-countdown__unit {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a08a8e;
+}
+
+.m01-countdown__sep {
+  padding-top: 0.15rem;
+  font-size: 1.35rem;
+  color: var(--m01-rose);
+}
+
+.m01-dress {
+  padding: 1.8rem 1.5rem 2rem;
+}
+
+.m01-dress__code {
+  margin: 0.35rem 0 0;
+  font-family: "Open Sans Light", sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+}
+
+.m01-dress__icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.7rem;
+  color: #4e3b40;
+}
+
+.m01-dress__icons svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.m01-dress__icons span {
+  width: 1px;
+  height: 2rem;
+  background: #e7c5cd;
+}
+
+.m01-dress__note {
+  max-width: 16rem;
+  margin: 0.9rem auto 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #8d7478;
+}
+
+.m01-gifts {
+  padding: 2.4rem 1.6rem 2.6rem;
+}
+
+.m01-gifts__text,
+.m01-rsvp__text {
+  max-width: 17.5rem;
+  margin: 0.85rem auto 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #5c4a4e;
+}
+
+.m01-gifts__store {
+  margin: 0.7rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: #3c3134;
+}
+
+.m01-gifts__code {
+  margin: 0.4rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a6568;
+}
+
+.m01-gifts__holder {
+  margin: 0.22rem 0 0;
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+  color: #6b5558;
+}
+
+.m01-gifts .m01-button,
+.m01-rsvp .m01-button {
+  min-width: 8.75rem;
+  margin-top: 1.15rem;
+  padding: 0.72rem 1.6rem;
+  background: #d0909c;
+  font-size: 0.92rem;
+}
+
+.m01-gifts .m01-button:hover,
+.m01-rsvp .m01-button:hover {
+  background: #c17f8d;
+}
+
+.m01-rsvp {
+  padding: 2.3rem 1.6rem 0.4rem;
+}
+
+.m01-rsvp__text strong {
+  font-weight: 600;
+  color: #4e3b40;
+}
+
+.m01-thanks {
+  padding: 2.4rem 1.6rem 3rem;
+}
+
+.m01-thanks__kicker {
+  margin: 0.85rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: #5c4a4e;
+}
+
+.m01-thanks__kicker span {
+  display: block;
+}
+
+.m01-thanks .m01-script {
+  margin: 0.35rem 0 0;
+  font-size: 2.9rem;
+}
+
+.m01-rsvp app-confirmation-status,
+.m01-rsvp app-declined-status,
+.m01-rsvp app-error-status {
+  display: block;
+  margin-bottom: 2.2rem;
+}
+
+.m01-rsvp__response {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  padding: 1.7rem 1.25rem 1.45rem;
+  border: 1px solid #f0d5dc;
+  border-radius: 1.25rem;
+  background: #fff7f8;
+}
+
+.m01-rsvp__kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--m01-rose);
+}
+
+.m01-rsvp__response h2 {
+  margin-top: 0.15rem;
+  font-size: clamp(2.15rem, 8vw, 2.65rem);
+  line-height: 1.15;
+}
+
+.m01-rsvp__response .m01-rsvp__text {
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.m01-rsvp__guests-block {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #f0d5dc;
+}
+
+.m01-rsvp__guests-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+}
+
+.m01-rsvp__guests-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border: 1.5px solid var(--m01-rose);
+  border-radius: 50%;
+  color: var(--m01-rose);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.m01-rsvp__guests-label {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--m01-muted);
+}
+
+.m01-rsvp__guests {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m01-rsvp__guest {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid #f0d5dc;
+  border-radius: 0.75rem;
+  background: #fff;
+  text-align: left;
+}
+
+.m01-rsvp__guest + .m01-rsvp__guest {
+  margin-top: 0.45rem;
+}
+
+.m01-rsvp__guest-index {
+  flex-shrink: 0;
+  min-width: 1.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--m01-rose);
+}
+
+.m01-rsvp__guest-name {
+  flex: 1;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  text-transform: capitalize;
+  color: var(--m01-ink);
+}
+
+.m01-rsvp__error-hint {
+  max-width: 18rem;
+  margin: 0.85rem auto 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--m01-muted);
+}
+
+.m01-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.15rem 0.1rem;
+  text-align: center;
+}
+
+.m01-guide__title {
+  margin: 0;
+  font-family: var(--m01-script);
+  font-size: clamp(2.15rem, 8vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--m01-rose);
+}
+
+.m01-guide__text {
+  max-width: 18rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #5c4a4e;
+}
+
+.m01-guide .m01-button {
+  min-width: 8.75rem;
+  margin-top: 1.25rem;
+  padding: 0.72rem 1.6rem;
+  background: #d0909c;
+  font-size: 0.92rem;
+}
+
+.m01-guide .m01-button:hover {
+  background: #c17f8d;
+}
+
+.m01-guide__later {
+  margin-top: 0.85rem;
+  border: 0;
+  background: none;
+  color: var(--m01-muted);
+  font-family: var(--m01-sans);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.m01-guide__later:hover {
+  color: var(--m01-ink);
+}
+
+.m01-guide__later:focus-visible {
+  outline: 2px solid var(--m01-rose);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+@media (min-width: 768px) {
+  .m01-hero__quote,
+  .m01-family__intro,
+  .m01-gifts__text,
+  .m01-rsvp__text,
+  .m01-dress__note {
+    max-width: 28rem;
+  }
+
+  .m01-itinerary__track {
+    width: min(26rem, 100%);
+  }
+
+  .m01-itinerary__title .m01-script {
+    font-size: 3.35rem;
+  }
+
+  .m01-itinerary__accent {
+    font-size: 3rem;
+  }
+
+  .m01-player__frame {
+    width: min(100%, 24rem);
+  }
+}
+
+/* ---------- Alertas: toasts, modal y confirmación ---------- */
+
+@keyframes m01-toast-in {
+  from {
+    transform: translateY(1.25rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+html:has(.m01-page) #toast-container {
+  top: auto !important;
+  right: auto !important;
+  left: 50% !important;
+  bottom: max(1.15rem, env(safe-area-inset-bottom, 0px)) !important;
+  transform: translateX(-50%);
+  width: min(28rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+html:has(.m01-page) #toast-container > div {
+  position: relative;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 1rem 2.1rem 1rem 1.15rem !important;
+  border: 1px solid #f0d5dc !important;
+  border-top: 3px solid var(--m01-rose) !important;
+  border-radius: 1rem !important;
+  background: #fff !important;
+  box-shadow: 0 16px 36px rgba(78, 59, 64, 0.16) !important;
+  color: var(--m01-ink) !important;
+  font-family: var(--m01-sans) !important;
+  text-align: center;
+  pointer-events: auto;
+  opacity: 1 !important;
+  animation: m01-toast-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html:has(.m01-page) #toast-container > .toast-success,
+html:has(.m01-page) #toast-container > .toast-info,
+html:has(.m01-page) #toast-container > .toast-error {
+  padding-left: 1.15rem !important;
+  background-image: none !important;
+}
+
+html:has(.m01-page) #toast-container > .toast-success::before,
+html:has(.m01-page) #toast-container > .toast-info::before,
+html:has(.m01-page) #toast-container > .toast-error::before {
+  display: none !important;
+  content: none !important;
+}
+
+html:has(.m01-page) #toast-container > .toast-info {
+  border-top-color: #8d7478 !important;
+}
+
+html:has(.m01-page) #toast-container > .toast-error {
+  border-top-color: #b84a4a !important;
+  border-color: rgba(184, 74, 74, 0.28) !important;
+}
+
+html:has(.m01-page) #toast-container .toast-title {
+  display: none !important;
+}
+
+html:has(.m01-page) #toast-container .toast-message {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--m01-ink) !important;
+  font-family: var(--m01-sans) !important;
+  font-size: 0.9rem !important;
+  font-style: normal;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+
+html:has(.m01-page) #toast-container > div .toast-close-button {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  color: var(--m01-muted) !important;
+  font-family: var(--m01-sans) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  opacity: 0.85 !important;
+  text-shadow: none !important;
+}
+
+html:has(.m01-page) #toast-container > div .toast-close-button:hover {
+  color: var(--m01-ink) !important;
+  opacity: 1 !important;
+}
+
+html:has(.m01-page) #toast-container > div .toast-progress {
+  height: 3px !important;
+  background-color: var(--m01-rose) !important;
+  opacity: 0.85 !important;
+}
+
+html:has(.m01-page) #toast-container > .toast-error .toast-progress {
+  background-color: #b84a4a !important;
+}
+
+html:has(.m01-page) #toast-container > .toast-info .toast-progress {
+  background-color: var(--m01-muted) !important;
+}
+
+@media (max-width: 640px) {
+  html:has(.m01-page) #toast-container {
+    left: 50% !important;
+    right: auto !important;
+    width: min(28rem, calc(100vw - 2rem));
+  }
+
+  html:has(.m01-page) #toast-container > div {
+    width: 100% !important;
+  }
+}
+
+html:has(.m01-page) app-modal > div.fixed {
+  background: rgba(78, 59, 64, 0.46) !important;
+  backdrop-filter: blur(6px);
+}
+
+html:has(.m01-page) app-modal > div.fixed > div {
+  padding: 2.75rem 1.5rem 1.6rem;
+  border: 1px solid #f0d5dc;
+  border-radius: 1.35rem !important;
+  background: #fff !important;
+  box-shadow: 0 18px 40px rgba(78, 59, 64, 0.18);
+  color: var(--m01-ink);
+  font-family: var(--m01-sans);
+}
+
+html:has(.m01-page) app-modal > div.fixed > div > button {
+  color: var(--m01-muted) !important;
+}
+
+html:has(.m01-page) app-modal > div.fixed > div > button:hover {
+  color: var(--m01-ink) !important;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow {
+  text-align: center;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__title,
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__welcome-name {
+  margin: 0;
+  color: var(--m01-rose);
+  font-family: var(--m01-script);
+  font-size: clamp(2rem, 7vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__radio {
+  accent-color: var(--m01-rose);
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__option,
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__welcome-note,
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__loading {
+  color: #5c4a4e;
+  font-family: var(--m01-sans);
+  font-size: 0.98rem;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow--loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 2.4rem 0;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__welcome {
+  margin-bottom: 1rem;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__welcome-note {
+  margin: 0.35rem 0 0;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__form,
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__entry,
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #e7c5cd;
+  border-radius: 0.75rem;
+  outline: none;
+  background: #fff;
+  color: var(--m01-ink);
+  font-family: var(--m01-sans);
+  font-size: 0.92rem;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__input::placeholder {
+  color: var(--m01-muted);
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__input:focus {
+  border-color: var(--m01-rose);
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__meta {
+  margin: 0;
+  color: var(--m01-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__guests {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__guest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__guest + .confirmation-flow__guest {
+  margin-top: 0.35rem;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__guest-name {
+  margin: 0;
+  color: var(--m01-ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__remove {
+  border: 0;
+  background: none;
+  color: var(--m01-rose);
+  font-family: var(--m01-sans);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__remove:hover {
+  text-decoration: underline;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__submit {
+  margin-top: 0.45rem;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__save,
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__send,
+html:has(.m01-page) app-confirm-alert .confirm-alert__confirm,
+html:has(.m01-page) app-confirm-alert .confirm-alert__cancel {
+  width: 100%;
+  max-width: 16rem;
+  margin-inline: auto;
+  padding: 0.72rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--m01-sans);
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__send,
+html:has(.m01-page) app-confirm-alert .confirm-alert__confirm {
+  border: 0;
+  background: #d0909c;
+  color: #fff;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__send:hover,
+html:has(.m01-page) app-confirm-alert .confirm-alert__confirm:hover {
+  background: #c17f8d;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__save,
+html:has(.m01-page) app-confirm-alert .confirm-alert__cancel {
+  border: 1px solid var(--m01-rose);
+  background: #fff;
+  color: var(--m01-ink);
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__save:hover,
+html:has(.m01-page) app-confirm-alert .confirm-alert__cancel:hover {
+  background: #d0909c;
+  color: #fff;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .loading-spinner {
+  margin: 0;
+  border-color: #f0d5dc;
+  border-top-color: var(--m01-rose);
+  box-shadow: none;
+}
+
+html:has(.m01-page) app-confirm-alert .confirm-alert {
+  text-align: center;
+}
+
+html:has(.m01-page) app-confirm-alert .confirm-alert__title {
+  margin: 0.35rem 0 0;
+  color: var(--m01-rose);
+  font-family: var(--m01-script);
+  font-size: clamp(1.9rem, 7vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+html:has(.m01-page) app-confirm-alert .confirm-alert__copy {
+  margin: 1.15rem 0 1.4rem;
+}
+
+html:has(.m01-page) app-confirm-alert .confirm-alert__message {
+  margin: 0;
+  color: #5c4a4e;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+html:has(.m01-page) app-confirm-alert .confirm-alert__secondary {
+  margin: 0.55rem 0 0;
+  color: var(--m01-rose);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+html:has(.m01-page) app-confirm-alert .confirm-alert__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+html:has(.m01-page) app-content-confirmation-modal button:focus-visible,
+html:has(.m01-page) app-confirm-alert button:focus-visible {
+  outline: 2px solid var(--m01-rose);
+  outline-offset: 3px;
+}
