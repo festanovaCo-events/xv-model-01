@@ -86,7 +86,8 @@ html:has(.m01-page) app-footer > footer {
 }
 
 .m01-button:focus-visible,
-.m01-player__play:focus-visible {
+.m01-player__play:focus-visible,
+.m01-player__glyph:focus-visible {
   outline: 2px solid #c56e84;
   outline-offset: 3px;
 }
@@ -236,12 +237,28 @@ html:has(.m01-page) app-footer > footer {
 }
 
 .m01-player__controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(16rem, 100%);
+  margin: 0.8rem auto 0;
+  color: #e08b9e;
+}
+
+.m01-player__side {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 1.15rem;
-  margin-top: 0.8rem;
-  color: #e08b9e;
+}
+
+.m01-player__side:first-child {
+  justify-content: flex-end;
+  padding-right: 1.15rem;
+}
+
+.m01-player__side:last-child {
+  justify-content: flex-start;
+  padding-left: 1.15rem;
 }
 
 .m01-player__glyph {
@@ -249,6 +266,16 @@ html:has(.m01-page) app-footer > footer {
   width: 1.35rem;
   height: 1.35rem;
   place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.m01-player__glyph[aria-pressed='false'] {
+  opacity: 0.4;
 }
 
 .m01-player__glyph svg,

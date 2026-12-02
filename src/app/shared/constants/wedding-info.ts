@@ -178,6 +178,7 @@ export const WEDDING_INFO = {
     url: ACTIVE_THEME.assets.music,
     volume: 0.3,
     loop: true,
+    seekStepSeconds: 10,
   },
 
   assets: {

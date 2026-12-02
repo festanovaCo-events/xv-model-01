@@ -5,9 +5,14 @@ import { WEDDING_INFO } from '../constants/wedding-info';
 export class BackgroundMusicService {
   private audio: HTMLAudioElement | null = null;
   private playing = false;
+  private looping = WEDDING_INFO.music.loop;
 
   get isPlaying(): boolean {
     return this.playing;
+  }
+
+  get isLooping(): boolean {
+    return this.looping;
   }
 
   play(): void {
@@ -38,6 +43,22 @@ export class BackgroundMusicService {
     return this.playing;
   }
 
+  seekBackward(): void {
+    this.seekBy(-WEDDING_INFO.music.seekStepSeconds);
+  }
+
+  seekForward(): void {
+    this.seekBy(WEDDING_INFO.music.seekStepSeconds);
+  }
+
+  toggleLoop(): boolean {
+    this.looping = !this.looping;
+    if (this.audio) {
+      this.audio.loop = this.looping;
+    }
+    return this.looping;
+  }
+
   subscribeProgress(listener: (ratio: number) => void): () => void {
     this.ensureAudio();
     const audio = this.audio;
@@ -52,6 +73,7 @@ export class BackgroundMusicService {
 
     audio.addEventListener('timeupdate', emit);
     audio.addEventListener('loadedmetadata', emit);
+    audio.addEventListener('seeked', emit);
     audio.addEventListener('play', emit);
     audio.addEventListener('pause', emit);
     emit();
@@ -59,9 +81,24 @@ export class BackgroundMusicService {
     return () => {
       audio.removeEventListener('timeupdate', emit);
       audio.removeEventListener('loadedmetadata', emit);
+      audio.removeEventListener('seeked', emit);
       audio.removeEventListener('play', emit);
       audio.removeEventListener('pause', emit);
     };
+  }
+
+  private seekBy(seconds: number): void {
+    this.ensureAudio();
+    const audio = this.audio;
+    if (!audio) {
+      return;
+    }
+
+    const target = audio.currentTime + seconds;
+    const duration = audio.duration;
+    audio.currentTime = Number.isFinite(duration)
+      ? Math.min(Math.max(target, 0), duration)
+      : Math.max(target, 0);
   }
 
   private ensureAudio(): void {
@@ -70,7 +107,7 @@ export class BackgroundMusicService {
     }
 
     this.audio = new Audio(WEDDING_INFO.music.url);
-    this.audio.loop = WEDDING_INFO.music.loop;
+    this.audio.loop = this.looping;
     this.audio.volume = WEDDING_INFO.music.volume;
   }
 }

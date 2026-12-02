@@ -22,6 +22,9 @@ export const MODEL_01_INFO = {
     title: 'Dale play',
     playLabel: 'Reproducir música',
     pauseLabel: 'Pausar música',
+    backLabel: 'Retroceder',
+    forwardLabel: 'Adelantar',
+    repeatLabel: 'Repetir canción',
   },
   family: WEDDING_INFO.family,
   calendar: {

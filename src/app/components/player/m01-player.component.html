@@ -13,12 +13,11 @@
   </div>
 
   <div class="m01-player__controls">
-    <span class="m01-player__glyph" aria-hidden="true">
-      <hugeicons-icon [icon]="shuffleIcon" />
-    </span>
-    <span class="m01-player__glyph" aria-hidden="true">
-      <hugeicons-icon [icon]="previousIcon" />
-    </span>
+    <div class="m01-player__side">
+      <button type="button" class="m01-player__glyph" [attr.aria-label]="player.backLabel" (click)="back()">
+        <hugeicons-icon [icon]="previousIcon" />
+      </button>
+    </div>
     <button
       type="button"
       class="m01-player__play"
@@ -31,11 +30,19 @@
         <hugeicons-icon [icon]="playIcon" aria-hidden="true" />
       }
     </button>
-    <span class="m01-player__glyph" aria-hidden="true">
-      <hugeicons-icon [icon]="nextIcon" />
-    </span>
-    <span class="m01-player__glyph" aria-hidden="true">
-      <hugeicons-icon [icon]="repeatIcon" />
-    </span>
+    <div class="m01-player__side">
+      <button type="button" class="m01-player__glyph" [attr.aria-label]="player.forwardLabel" (click)="forward()">
+        <hugeicons-icon [icon]="nextIcon" />
+      </button>
+      <button
+        type="button"
+        class="m01-player__glyph"
+        [attr.aria-label]="player.repeatLabel"
+        [attr.aria-pressed]="repeating"
+        (click)="repeat()"
+      >
+        <hugeicons-icon [icon]="repeatIcon" />
+      </button>
+    </div>
   </div>
 </section>
