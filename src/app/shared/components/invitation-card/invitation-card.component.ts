@@ -1,19 +1,24 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { HugeiconsIconComponent } from '@hugeicons/angular';
+import { ChevronDownIcon, ExternalLinkIcon, HeartIcon } from '@hugeicons/core-free-icons';
 import { INVITATION_MESSAGES } from '../../constants/invitation-messages';
 import { INVITATION_QUERY } from '../../constants/invitation-url';
 
 @Component({
   selector: 'app-invitation-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, HugeiconsIconComponent],
   templateUrl: './invitation-card.component.html',
   styleUrl: './invitation-card.component.css',
 })
 export class InvitationCardComponent implements OnChanges {
   @Input() invitationUrl = '';
   readonly copy = INVITATION_MESSAGES.preview;
+  readonly heartIcon = HeartIcon;
+  readonly chevronIcon = ChevronDownIcon;
+  readonly linkIcon = ExternalLinkIcon;
 
   isOpen = false;
   /** Hasta un clic, una capa tapa el iframe para que el scroll sea de la página. */

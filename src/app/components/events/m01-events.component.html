@@ -1,18 +1,6 @@
 <section class="m01-events">
       <article>
-        <svg class="m01-events__mark" viewBox="0 0 48 58" aria-hidden="true">
-          <path d="M24 1.2v6.2" />
-          <path d="M21 4.4h6" />
-          <path d="M24 8.6 15.5 20h17z" />
-          <path d="M12.5 20h23v31H12.5z" />
-          <path d="M7.5 33h5v18h-5z" />
-          <path d="M35.5 33h5v18h-5z" />
-          <path d="M7.5 33 10 28.4 12.5 33" />
-          <path d="M35.5 33 38 28.4 40.5 33" />
-          <path d="M20.4 51V40.2a3.6 3.6 0 0 1 7.2 0V51" />
-          <path d="M17 31.8V26.4a2.1 2.1 0 0 1 4.2 0v5.4" />
-          <path d="M26.8 31.8V26.4a2.1 2.1 0 0 1 4.2 0v5.4" />
-        </svg>
+        <hugeicons-icon class="m01-events__mark" [icon]="churchIcon" aria-hidden="true" />
         <h2 class="m01-script">{{ ceremony.title }}</h2>
         <p class="m01-events__time">{{ ceremony.time }}</p>
         <p class="m01-events__place">
@@ -26,29 +14,13 @@
           }
         </p>
         <a class="m01-button" [href]="ceremony.mapsUrl" target="_blank" rel="noopener">
-          <svg class="m01-events__pin" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21s6.2-5.4 6.2-10a6.2 6.2 0 1 0-12.4 0c0 4.6 6.2 10 6.2 10z" />
-            <circle cx="12" cy="11" r="2" />
-          </svg>
+          <hugeicons-icon class="m01-events__pin" [icon]="pinIcon" aria-hidden="true" />
           {{ mapsButton }}
         </a>
       </article>
 
       <article>
-        <svg class="m01-events__mark m01-events__mark--glasses" viewBox="0 0 64 48" aria-hidden="true">
-          <g transform="rotate(16 24 24)">
-            <path d="M16 3h10c.2 8-.4 13-5 16.2-4.6-3.2-5.2-8.2-5-16.2z" />
-            <path d="M21 19.2v15" />
-            <path d="M15.2 34.6h11.6" />
-          </g>
-          <g transform="rotate(-16 40 24)">
-            <path d="M38 3h10c.2 8-.4 13-5 16.2-4.6-3.2-5.2-8.2-5-16.2z" />
-            <path d="M43 19.2v15" />
-            <path d="M37.2 34.6h11.6" />
-          </g>
-          <path class="is-fill" d="m11 14 1.1 2.2 2.2 1.1-2.2 1.1L11 20.6l-1.1-2.2-2.2-1.1 2.2-1.1z" />
-          <path class="is-fill" d="m53 8 1 2 2 1-2 1-1 2-1-2-2-1 2-1z" />
-        </svg>
+        <hugeicons-icon class="m01-events__mark" [icon]="drinkIcon" aria-hidden="true" />
         <h2 class="m01-script">{{ party.title }}</h2>
         <p class="m01-events__time">{{ party.time }}</p>
         <p class="m01-events__place">
@@ -62,10 +34,7 @@
           }
         </p>
         <a class="m01-button" [href]="party.mapsUrl" target="_blank" rel="noopener">
-          <svg class="m01-events__pin" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21s6.2-5.4 6.2-10a6.2 6.2 0 1 0-12.4 0c0 4.6 6.2 10 6.2 10z" />
-            <circle cx="12" cy="11" r="2" />
-          </svg>
+          <hugeicons-icon class="m01-events__pin" [icon]="pinIcon" aria-hidden="true" />
           {{ mapsButton }}
         </a>
       </article>

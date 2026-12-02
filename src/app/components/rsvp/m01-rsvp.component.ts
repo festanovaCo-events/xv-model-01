@@ -1,5 +1,7 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HugeiconsIconComponent } from '@hugeicons/angular';
+import { CalendarLove01Icon } from '@hugeicons/core-free-icons';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
@@ -19,6 +21,7 @@ import { ModalFlowService } from '../../shared/services/modal-flow.service';
   standalone: true,
   imports: [
     CommonModule,
+    HugeiconsIconComponent,
     ConfirmationModalHostComponent,
     ConfirmationStatusComponent,
     DeclinedStatusComponent,
@@ -29,6 +32,7 @@ import { ModalFlowService } from '../../shared/services/modal-flow.service';
 export class M01RsvpComponent implements OnInit {
   readonly weddingInfo = WEDDING_INFO;
   readonly info = MODEL_01_INFO.rsvp;
+  readonly calendarIcon = CalendarLove01Icon;
   readonly view$: Observable<RsvpView>;
 
   isConfirmationModalVisible = false;

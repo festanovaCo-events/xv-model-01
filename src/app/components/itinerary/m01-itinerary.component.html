@@ -9,74 +9,7 @@
         @for (item of copy.items; track item.label; let odd = $odd) {
           <li class="m01-itinerary__stop" [class.m01-itinerary__stop--flip]="odd">
             <span class="m01-itinerary__icon" aria-hidden="true">
-              @switch (item.icon) {
-                @case ('church') {
-                  <svg viewBox="0 0 64 64">
-                    <path d="M32 3.5v8.5" />
-                    <path d="M27.5 8h9" />
-                    <path d="M32 13.5 15.5 30h33z" />
-                    <path d="M19.5 30v26h25V30" />
-                    <path d="M27.5 56V44.2a4.5 4.5 0 0 1 9 0V56" />
-                    <path d="M23.5 36.5h4.2v5.2h-4.2z" />
-                    <path d="M36.3 36.5h4.2v5.2h-4.2z" />
-                  </svg>
-                }
-                @case ('door') {
-                  <svg viewBox="0 0 64 64">
-                    <path d="M12 56V30a20 20 0 0 1 40 0v26" />
-                    <path d="M12 56h7.5" />
-                    <path d="M44.5 56H52" />
-                    <path d="M18 33c1.6 8 2.6 15 8 21" />
-                    <path d="M46 33c-1.6 8-2.6 15-8 21" />
-                    <path d="M25.5 31c2.6 6.2 10.4 6.2 13 0" />
-                    <path d="M21 24.5c6.4 6 15.6 6 22 0" />
-                  </svg>
-                }
-                @case ('meal') {
-                  <svg viewBox="0 0 64 64">
-                    <circle cx="32" cy="34" r="13.2" />
-                    <circle cx="32" cy="34" r="7.2" />
-                    <path d="M14.5 15.5v28" />
-                    <path d="M11.2 15.5v8.5" />
-                    <path d="M17.8 15.5v8.5" />
-                    <path d="M11.2 24h6.6" />
-                    <path d="M49.5 15.5c2.6 6.2 2.4 11.2.2 16.5V50" />
-                  </svg>
-                }
-                @case ('waltz') {
-                  <svg viewBox="0 0 64 64">
-                    <circle cx="23" cy="11" r="3.3" />
-                    <circle cx="43" cy="12.4" r="3.3" />
-                    <path d="M23 16.6c5.6-5.4 13.2-5 18.4.8" />
-                    <path d="M20.4 22.6c.8 5.4 1.6 8 2.2 9.6" />
-                    <path d="M26.2 22.2c-.5 5.4-1.1 8-1.5 9.8" />
-                    <path d="M13.2 56.5c2.5-14.8 6-21.4 9.6-24.6 3.4 3.2 6.8 9.8 9 24.6" />
-                    <path d="M40.2 19.6v12.2" />
-                    <path d="M46.4 20.4c-.2 4.8-.1 8.2.2 11.4" />
-                    <path d="M40.2 31.8 34 55.5" />
-                    <path d="M46.6 31.8 52.6 55.5" />
-                    <path d="M37.2 24.8c4.4 2.2 8.8 2.1 12.8 0" />
-                  </svg>
-                }
-                @case ('dance') {
-                  <svg viewBox="0 0 64 64">
-                    <circle cx="32" cy="35" r="12.2" />
-                    <path d="M32 22.8v24.4" />
-                    <path d="M19.8 35h24.4" />
-                    <path d="M23.2 27.4c5.2 3.5 12.4 3.5 17.6 0" />
-                    <path d="M23.2 42.6c5.2-3.5 12.4-3.5 17.6 0" />
-                    <path d="M26.2 24.2c3.5 6.2 3.5 15.4 0 21.6" />
-                    <path d="M37.8 24.2c-3.5 6.2-3.5 15.4 0 21.6" />
-                    <path d="M32 8.5v5.6" />
-                    <path d="M15.5 18.2 19.8 20.8" />
-                    <path d="M48.5 18.2 44.2 20.8" />
-                    <path d="M11.5 35h5.6" />
-                    <path d="M46.9 35h5.6" />
-                    <path d="M17.2 48.2 20.6 45.6" />
-                    <path d="M46.8 48.2 43.4 45.6" />
-                  </svg>
-                }
-              }
+              <hugeicons-icon [icon]="icons[item.icon]" />
             </span>
             <span class="m01-itinerary__dot" aria-hidden="true"></span>
             <span class="m01-itinerary__copy">

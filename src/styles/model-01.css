@@ -251,6 +251,15 @@ html:has(.m01-page) app-footer > footer {
   place-items: center;
 }
 
+.m01-player__glyph svg,
+.m01-player__play svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .m01-player__glyph svg {
   width: 1.2rem;
   height: 1.2rem;
@@ -450,6 +459,11 @@ html:has(.m01-page) app-footer > footer {
   height: 1.5rem;
   transform: translate(-50%, -47%);
   pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .m01-calendar__day.is-event {
@@ -486,16 +500,6 @@ html:has(.m01-page) app-footer > footer {
   color: #c9899a;
 }
 
-.m01-events__mark--glasses {
-  width: 3.6rem;
-  height: 2.55rem;
-}
-
-.m01-events__mark .is-fill {
-  fill: currentColor;
-  stroke: none;
-}
-
 .m01-gifts__mark,
 .m01-gifts__bags,
 .m01-rsvp__mark,
@@ -507,7 +511,7 @@ html:has(.m01-page) app-footer > footer {
 .m01-gifts__mark,
 .m01-gifts__bags,
 .m01-rsvp__mark {
-  stroke-width: 2.15;
+  stroke-width: 1.45;
 }
 
 .m01-gifts__mark,
@@ -527,7 +531,12 @@ html:has(.m01-page) app-footer > footer {
 .m01-thanks__heart {
   width: 1.85rem;
   height: 1.85rem;
-  fill: #c56e84;
+  color: #c56e84;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .m01-events h2 {
@@ -704,7 +713,7 @@ html:has(.m01-page) app-footer > footer {
 .m01-itinerary__icon svg {
   width: 2.45rem;
   height: 2.45rem;
-  stroke-width: 1.65;
+  stroke-width: 1.35;
 }
 
 .m01-itinerary__label {
@@ -806,13 +815,14 @@ html:has(.m01-page) app-footer > footer {
 }
 
 .m01-dress__icons svg {
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 2.45rem;
+  height: 2.45rem;
+  stroke-width: 1.4;
 }
 
 .m01-dress__icons span {
   width: 1px;
-  height: 2rem;
+  height: 2.35rem;
   background: #e7c5cd;
 }
 

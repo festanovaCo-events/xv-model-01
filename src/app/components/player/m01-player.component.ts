@@ -1,15 +1,24 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { HugeiconsIconComponent } from '@hugeicons/angular';
+import { PauseIcon, PlayIcon, RepeatIcon, ShuffleIcon, SkipBackIcon, SkipForwardIcon } from '@hugeicons/core-free-icons';
 import { MODEL_01_INFO } from '../../constants/m01-info';
 import { BackgroundMusicService } from '../../shared/services/background-music.service';
 
 @Component({
   selector: 'app-m01-player',
   standalone: true,
+  imports: [HugeiconsIconComponent],
   templateUrl: './m01-player.component.html',
 })
 export class M01PlayerComponent implements OnInit {
   readonly player = MODEL_01_INFO.player;
   readonly photos = MODEL_01_INFO.photos;
+  readonly shuffleIcon = ShuffleIcon;
+  readonly previousIcon = SkipBackIcon;
+  readonly nextIcon = SkipForwardIcon;
+  readonly repeatIcon = RepeatIcon;
+  readonly playIcon = PlayIcon;
+  readonly pauseIcon = PauseIcon;
   playing = false;
   progress = 0;
 

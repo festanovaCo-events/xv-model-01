@@ -1,5 +1,7 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HugeiconsIconComponent } from '@hugeicons/angular';
+import { HeartIcon } from '@hugeicons/core-free-icons';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
@@ -16,12 +18,13 @@ import { shouldShowExpiredInvitationPage } from '../../utils/confirmation-deadli
 @Component({
   selector: 'app-wedding-expired-page',
   standalone: true,
-  imports: [CommonModule, ExpiredBannerComponent, InvitationCardComponent],
+  imports: [CommonModule, HugeiconsIconComponent, ExpiredBannerComponent, InvitationCardComponent],
   templateUrl: './wedding-expired-page.component.html',
   styleUrl: './wedding-expired-page.component.css',
 })
 export class WeddingExpiredPageComponent implements OnInit {
   readonly copy = INVITATION_MESSAGES.expired;
+  readonly heartIcon = HeartIcon;
   readonly coupleName = WEDDING_INFO.couple.fullName;
   readonly deadline = WEDDING_INFO.confirmation.deadlineLabel;
   readonly inviteeName$ = inject(InvitationStateService).hostName$.pipe(
