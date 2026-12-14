@@ -11,6 +11,7 @@
 
 .curtain {
   --seal-size: 196px;
+  --corner-size: clamp(104px, 26vmin, 168px);
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -139,11 +140,11 @@
 
 .panel-corner {
   position: absolute;
-  width: clamp(110px, 36vw, 210px);
+  z-index: 1;
+  width: var(--corner-size);
   height: auto;
   pointer-events: none;
   user-select: none;
-  opacity: 0.95;
 }
 
 .panel-corner--tl {
@@ -339,10 +340,6 @@
 @media (min-width: 768px) {
   .curtain {
     --seal-size: 228px;
-  }
-
-  .panel-corner {
-    width: clamp(160px, 22vw, 260px);
   }
 
   .name {

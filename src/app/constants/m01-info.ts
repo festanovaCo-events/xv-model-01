@@ -15,8 +15,6 @@ export const MODEL_01_INFO = {
     seatedAlt: 'Paola Sofía sentada con ramo',
     bouquet: 'assets/images/quince-portrait.jpg',
     bouquetAlt: 'Paola Sofía con ramo de flores',
-    back: 'assets/images/quince-back.jpg',
-    backAlt: 'Paola Sofía de espaldas con la cola del vestido',
   },
   player: {
     title: 'Dale play',

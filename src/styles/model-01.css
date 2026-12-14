@@ -177,6 +177,18 @@ html:has(.m01-page) app-footer > footer {
   padding: 0.15rem 0.35rem 0.15rem;
 }
 
+.m01-player__wreath {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  z-index: 0;
+  width: 128%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
 .m01-player__oval {
   position: relative;
   z-index: 1;
@@ -923,7 +935,33 @@ html:has(.m01-page) app-footer > footer {
 }
 
 .m01-thanks {
-  padding: 2.4rem 1.6rem 3rem;
+  position: relative;
+  padding: 2.4rem 1.6rem clamp(3.2rem, 14vmin, 4.8rem);
+}
+
+.m01-thanks__corner {
+  position: absolute;
+  bottom: 0;
+  z-index: 0;
+  width: clamp(84px, 20vmin, 148px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.m01-thanks__corner--left {
+  left: 0;
+}
+
+.m01-thanks__corner--right {
+  right: 0;
+}
+
+.m01-thanks__heart,
+.m01-thanks__kicker,
+.m01-thanks .m01-script {
+  position: relative;
+  z-index: 1;
 }
 
 .m01-thanks__kicker {
