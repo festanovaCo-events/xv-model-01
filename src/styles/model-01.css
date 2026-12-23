@@ -1445,6 +1445,13 @@ html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__guest + .
   margin-top: 0.35rem;
 }
 
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__guest-main {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
 html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__guest-name {
   margin: 0;
   color: var(--m01-ink);
@@ -1452,6 +1459,18 @@ html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__guest-nam
   font-size: 1.35rem;
   line-height: 1.2;
   text-transform: capitalize;
+}
+
+html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__assigned {
+  flex-shrink: 0;
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--m01-pink) 45%, #fff);
+  color: var(--m01-muted);
+  font-family: var(--m01-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 html:has(.m01-page) app-content-confirmation-modal .confirmation-flow__remove {
