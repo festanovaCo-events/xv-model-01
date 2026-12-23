@@ -1,7 +1,8 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { PauseIcon, PlayIcon, RepeatIcon, SkipBackIcon, SkipForwardIcon } from '@hugeicons/core-free-icons';
-import { MODEL_01_INFO } from '../../constants/m01-info';
+import { MODEL_01_ASSETS } from '../../constants/assets/m01.constant';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
 import { BackgroundMusicService } from '../../shared/services/background-music.service';
 
 @Component({
@@ -12,7 +13,7 @@ import { BackgroundMusicService } from '../../shared/services/background-music.s
 })
 export class M01PlayerComponent implements OnInit {
   readonly player = MODEL_01_INFO.player;
-  readonly photos = MODEL_01_INFO.photos;
+  readonly photos = MODEL_01_ASSETS.photos;
   readonly previousIcon = SkipBackIcon;
   readonly nextIcon = SkipForwardIcon;
   readonly repeatIcon = RepeatIcon;

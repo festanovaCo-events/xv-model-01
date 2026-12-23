@@ -1,5 +1,6 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
-import { MODEL_01_INFO } from '../../constants/m01-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { MODEL_01_IDENTITY } from '../../constants/identity/m01.constant';
 import { COUNTDOWN_TICK_MS, CountdownParts, countdownParts } from '../../shared/utils/countdown';
 
 @Component({
@@ -9,7 +10,7 @@ import { COUNTDOWN_TICK_MS, CountdownParts, countdownParts } from '../../shared/
 })
 export class M01CountdownComponent implements OnInit {
   readonly copy = MODEL_01_INFO.countdown;
-  parts: CountdownParts = countdownParts(MODEL_01_INFO.countdown.startsAt, Date.now());
+  parts: CountdownParts = countdownParts(MODEL_01_IDENTITY.countdown.startsAt, Date.now());
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -19,6 +20,6 @@ export class M01CountdownComponent implements OnInit {
   }
 
   private render(): void {
-    this.parts = countdownParts(this.copy.startsAt, Date.now());
+    this.parts = countdownParts(MODEL_01_IDENTITY.countdown.startsAt, Date.now());
   }
 }

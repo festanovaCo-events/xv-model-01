@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { HeartIcon } from '@hugeicons/core-free-icons';
-import { MODEL_01_INFO } from '../../constants/m01-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
 
 @Component({
   selector: 'app-m01-thanks',

@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { CalendarRemove01Icon, TriangleAlertIcon } from '@hugeicons/core-free-icons';
-import { INVITATION_MESSAGES } from '../../constants/invitation-messages';
+import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
 
 @Component({
   selector: 'app-expired-banner',
@@ -13,7 +13,7 @@ import { INVITATION_MESSAGES } from '../../constants/invitation-messages';
 })
 export class ExpiredBannerComponent {
   @Input({ required: true }) deadline!: string;
-  readonly copy = INVITATION_MESSAGES.expiredBanner;
+  readonly copy = EXPIRED_INVITATION_COPY;
   readonly calendarIcon = CalendarRemove01Icon;
   readonly alertIcon = TriangleAlertIcon;
 }

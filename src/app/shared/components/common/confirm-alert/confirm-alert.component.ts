@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 
 @Component({
   selector: 'app-confirm-alert',
@@ -9,11 +9,11 @@ import { INVITATION_MESSAGES } from '../../../constants/invitation-messages';
   templateUrl: './confirm-alert.component.html',
 })
 export class ConfirmAlertComponent {
-  @Input() title: string = INVITATION_MESSAGES.confirmAlert.title;
+  @Input() title: string = CONFIRMATION_COPY.confirmAlertTitle;
   @Input() message = '';
   @Input() secondaryMessage = '';
-  @Input() confirmLabel: string = INVITATION_MESSAGES.confirmAlert.confirm;
-  @Input() cancelLabel: string = INVITATION_MESSAGES.confirmAlert.cancel;
+  @Input() confirmLabel: string = CONFIRMATION_COPY.confirmAlertConfirm;
+  @Input() cancelLabel: string = CONFIRMATION_COPY.confirmAlertCancel;
   @Output() confirm = new EventEmitter<void>();
   @Output() cancel = new EventEmitter<void>();
 }

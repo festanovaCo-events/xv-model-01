@@ -13,7 +13,7 @@
         aria-hidden="true"
       />
       <span class="font-cookie text-xl text-heading">
-        {{ copy.open }}
+        {{ copy.cardTitle }}
       </span>
     </div>
 
@@ -40,7 +40,7 @@
         rel="noopener noreferrer"
         class="flex items-center gap-1.5 text-xs text-primary hover:text-primary-soft hover:underline shrink-0 ml-4"
       >
-        {{ copy.newTab }}
+        {{ copy.openTab }}
         <hugeicons-icon
           class="w-3 h-3 stroke-current"
           [icon]="linkIcon"
@@ -54,7 +54,7 @@
       <iframe
         *ngIf="safeIframeUrl"
         [src]="safeIframeUrl"
-        [title]="copy.frameTitle"
+        [title]="copy.iframeTitle"
         class="w-full h-full border-0"
         [class.pointer-events-none]="!iframeInteractive"
         loading="lazy"

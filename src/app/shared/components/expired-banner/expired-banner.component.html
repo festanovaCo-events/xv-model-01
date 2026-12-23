@@ -11,18 +11,18 @@
 
   <div class="flex-1 min-w-0">
     <p class="font-cookie text-xl md:text-2xl text-heading leading-snug">
-      {{ copy.title }}
+      {{ copy.bannerTitle }}
     </p>
     <p class="mt-1 text-sm text-theme-text leading-relaxed">
-      {{ copy.lead }}
+      {{ copy.bannerDeadlineLead }}
       <span class="font-semibold text-heading">{{ deadline }}</span>.
-      {{ copy.trail }}
+      {{ copy.bannerDeadlineTail }}
     </p>
   </div>
 
-  <div role="status" [attr.aria-label]="copy.status"
+  <div role="status" [attr.aria-label]="copy.bannerStatus"
     class="shrink-0 flex items-center gap-1.5 bg-white border border-primary/25 text-primary text-xs font-semibold px-3 py-1.5 rounded-full">
     <hugeicons-icon class="w-3.5 h-3.5 stroke-current" [icon]="alertIcon" [strokeWidth]="1.75" aria-hidden="true" />
-    {{ copy.status }}
+    {{ copy.bannerStatus }}
   </div>
 </div>

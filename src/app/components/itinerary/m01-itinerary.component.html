@@ -6,7 +6,7 @@
       </h2>
 
       <ol class="m01-itinerary__track">
-        @for (item of copy.items; track item.label; let odd = $odd) {
+        @for (item of items; track item.label; let odd = $odd) {
           <li class="m01-itinerary__stop" [class.m01-itinerary__stop--flip]="odd">
             <span class="m01-itinerary__icon" aria-hidden="true">
               <hugeicons-icon [icon]="icons[item.icon]" />

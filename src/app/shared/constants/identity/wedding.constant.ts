@@ -1,4 +1,4 @@
-import { ACTIVE_THEME } from '../themes/active-theme';
+import { ACTIVE_THEME } from '../../themes/active-theme';
 import {
   buildGoogleCalendarUrl,
   formatBannerDate,
@@ -7,7 +7,7 @@ import {
   formatModelTime,
   instagramExploreUrl,
   toGoogleCalendarStamp,
-} from '../utils/wedding-datetime';
+} from '../../utils/wedding-datetime';
 
 const CELEBRANT = 'Paola Sofía';
 const HASHTAG = '#PaolaSofia';
@@ -85,22 +85,6 @@ const ITINERARY: readonly ItineraryStop[] = [
 export const WEDDING_INFO = {
   entrance: entranceAnimation(),
   documentTitle: `Invitación de ${CELEBRANT}`,
-
-  welcome: {
-    kicker: 'Bienvenidos',
-    heartTitleLead: 'Bienvenidos a la invitación de',
-    preparing: 'Preparando tu invitación',
-    tapToOpen: 'Toca para abrir',
-    musicNote: 'La música de fondo es parte de la experiencia',
-    enterWithMusic: 'INGRESAR CON MÚSICA',
-    enterWithoutMusic: 'INGRESAR SIN MÚSICA',
-    openLabel: 'Abrir la invitación',
-    nameSeparator: '&',
-  },
-
-  credits: {
-    line: 'Desarrollado por AdCarryStudios 🚀',
-  },
 
   couple: {
     husbandName: '',

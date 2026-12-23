@@ -1,5 +1,5 @@
 <div *ngIf="currentStep === 'confirmation'" class="step-content confirmation-flow">
-    <h5 class="confirmation-flow__title">{{ copy.question }}</h5>
+    <h5 class="confirmation-flow__title">{{ copy.attendQuestion }}</h5>
 
     <div class="confirmation-flow__choices">
         <label class="confirmation-flow__choice">
@@ -7,7 +7,7 @@
                 (change)="willAttend = true; onConfirmChange()"
                 [checked]="willAttend === true"
                 class="confirmation-flow__radio" />
-            <span class="confirmation-flow__option">{{ copy.attend }}</span>
+            <span class="confirmation-flow__option">{{ copy.attendYes }}</span>
         </label>
 
         <label class="confirmation-flow__choice">
@@ -15,7 +15,7 @@
                 (change)="willAttend = false; onConfirmChange()"
                 [checked]="willAttend === false"
                 class="confirmation-flow__radio" />
-            <span class="confirmation-flow__option">{{ copy.decline }}</span>
+            <span class="confirmation-flow__option">{{ copy.attendNo }}</span>
         </label>
     </div>
 </div>
@@ -48,21 +48,21 @@
 <div *ngIf="currentStep === 'guests'" class="step-content confirmation-flow">
     <div *ngIf="hostName" class="confirmation-flow__welcome">
         <p class="confirmation-flow__welcome-name">{{ copy.welcome(hostName) }}</p>
-        <p class="confirmation-flow__welcome-note">{{ copy.companionsPrompt }}</p>
+        <p class="confirmation-flow__welcome-note">{{ copy.guestsPrompt }}</p>
     </div>
 
     <form class="confirmation-flow__form" (ngSubmit)="confirmSend()">
         <div class="confirmation-flow__entry" *ngIf="canAddMoreGuests">
-            <input type="text" [(ngModel)]="draftName" [placeholder]="copy.namePlaceholder"
+            <input type="text" [(ngModel)]="draftName" [placeholder]="copy.guestPlaceholder"
                 class="confirmation-flow__input" name="nombre" />
             <button type="button" class="confirmation-flow__save" (click)="saveName()">
-                {{ copy.save }}
+                {{ copy.saveGuest }}
             </button>
         </div>
 
         <div class="confirmation-flow__list">
-            <p class="confirmation-flow__meta">{{ copy.companionsLabel }} ({{ names.length }}/{{ maximumSeats }})</p>
-            <p class="confirmation-flow__meta">{{ copy.maximumLead }} {{ maximumSeats }} {{ copy.companionsUnit }}</p>
+            <p class="confirmation-flow__meta">{{ copy.guestList(names.length, maximumSeats) }}</p>
+            <p class="confirmation-flow__meta">{{ copy.guestMaximum(maximumSeats) }}</p>
             <ul class="confirmation-flow__guests">
                 <li *ngFor="let nombre of names" class="confirmation-flow__guest">
                     <div class="confirmation-flow__guest-main">
@@ -70,7 +70,7 @@
                         <span *ngIf="nombre === hostName" class="confirmation-flow__assigned">{{ copy.assigned }}</span>
                     </div>
                     <button *ngIf="nombre !== hostName" type="button" class="confirmation-flow__remove" (click)="deleteName(nombre)">
-                        {{ copy.remove }}
+                        {{ copy.deleteGuest }}
                     </button>
                 </li>
             </ul>

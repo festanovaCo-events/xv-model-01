@@ -5,10 +5,10 @@
   <app-m01-calendar />
   <app-m01-events />
   <app-m01-itinerary />
-  <app-m01-portrait [src]="info.photos.seated" [alt]="info.photos.seatedAlt" frame="inset" />
+  <app-m01-portrait [src]="assets.photos.seated.src" [alt]="assets.photos.seated.alt" frame="inset" />
   <app-m01-countdown />
   <app-m01-dress-code />
-  <app-m01-portrait [src]="info.photos.bouquet" [alt]="info.photos.bouquetAlt" />
+  <app-m01-portrait [src]="assets.photos.bouquet.src" [alt]="assets.photos.bouquet.alt" />
   <app-m01-gifts />
   <app-m01-rsvp />
   <app-m01-thanks />
@@ -16,13 +16,13 @@
 
 <app-modal [show]="showConfirmationGuide" (close)="closeGuide()">
   <div class="m01-guide">
-    <h2 class="m01-guide__title">{{ info.guide.title }}</h2>
-    <p class="m01-guide__text">{{ info.guide.body }}</p>
+    <h2 class="m01-guide__title">{{ guide.title }}</h2>
+    <p class="m01-guide__text">{{ guide.body }}</p>
     <button type="button" class="m01-button" (click)="openConfirmation()">
-      {{ info.guide.confirm }}
+      {{ guide.confirm }}
     </button>
     <button type="button" class="m01-guide__later" (click)="closeGuide()">
-      {{ info.guide.later }}
+      {{ guide.later }}
     </button>
   </div>
 </app-modal>
