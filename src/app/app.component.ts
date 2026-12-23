@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MODEL_IDENTITY } from './shared/constants/model-identity';
-import { WEDDING_INFO } from './shared/constants/wedding-info';
+import { MODEL_IDENTITY } from './shared/constants/identity/model-identity.constant';
+import { WEDDING_INFO } from './shared/constants/identity/wedding.constant';
 import { ACTIVE_THEME } from './shared/themes/active-theme';
 import { applyThemeStyleProperties } from './shared/themes/theme-utils';
 

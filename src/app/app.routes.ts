@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { EXPIRED_ROUTE } from './shared/constants/invitation-url';
+import { APP_ROUTE_PATHS } from './shared/constants/navigation/app-routes.constant';
 
 export const routes: Routes = [
   {
-    path: EXPIRED_ROUTE,
+    path: APP_ROUTE_PATHS.expired,
     loadComponent: () =>
       import('./shared/pages/wedding-expired-page/wedding-expired-page.component').then(
         (m) => m.WeddingExpiredPageComponent

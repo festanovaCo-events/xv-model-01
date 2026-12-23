@@ -4,8 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
-import { MODEL_01_INFO } from '../../constants/m01-info';
-import { EXPIRED_ROUTE, INVITATION_QUERY } from '../../shared/constants/invitation-url';
+import { MODEL_01_ASSETS } from '../../constants/assets/m01.constant';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { APP_ROUTES, PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE, TOKEN_QUERY_PARAM } from '../../shared/constants/navigation/app-routes.constant';
 import { M01HeroComponent } from '../../components/hero/m01-hero.component';
 import { M01PlayerComponent } from '../../components/player/m01-player.component';
 import { M01FamilyComponent } from '../../components/family/m01-family.component';
@@ -48,7 +49,8 @@ import { shouldShowExpiredInvitationPage } from '../../shared/utils/confirmation
   templateUrl: './m01-page.component.html',
 })
 export class M01PageComponent implements OnInit {
-  readonly info = MODEL_01_INFO;
+  readonly assets = MODEL_01_ASSETS;
+  readonly guide = MODEL_01_INFO.guide;
   showConfirmationGuide = false;
 
   private readonly destroyRef = inject(DestroyRef);
@@ -68,8 +70,8 @@ export class M01PageComponent implements OnInit {
     this.route.queryParams
       .pipe(
         switchMap((params) => {
-          this.isPreviewMode = params[INVITATION_QUERY.preview] === INVITATION_QUERY.previewOn;
-          const tokenParam = params[INVITATION_QUERY.token];
+          this.isPreviewMode = params[PREVIEW_QUERY_PARAM] === PREVIEW_QUERY_VALUE;
+          const tokenParam = params[TOKEN_QUERY_PARAM];
           const invitationToken = typeof tokenParam === 'string' ? tokenParam : undefined;
 
           if (!invitationToken) {
@@ -124,7 +126,7 @@ export class M01PageComponent implements OnInit {
 
     const status = data.data.invitation.status;
     if (!this.isPreviewMode && shouldShowExpiredInvitationPage(status)) {
-      void this.router.navigate(['/', EXPIRED_ROUTE], {
+      void this.router.navigate([APP_ROUTES.expired], {
         queryParamsHandling: 'preserve',
         replaceUrl: true,
       });
