@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MODEL_01_INFO } from '../../constants/m01-info';
+import { MODEL_01_IDENTITY } from '../../constants/identity/m01.constant';
 
 @Component({
   selector: 'app-m01-family',
@@ -7,5 +7,5 @@ import { MODEL_01_INFO } from '../../constants/m01-info';
   templateUrl: './m01-family.component.html',
 })
 export class M01FamilyComponent {
-  readonly family = MODEL_01_INFO.family;
+  readonly family = MODEL_01_IDENTITY.family;
 }

@@ -7,8 +7,9 @@ import {
   PartyIcon,
   SpoonAndForkIcon,
 } from '@hugeicons/core-free-icons';
-import { MODEL_01_INFO } from '../../constants/m01-info';
-import { ItineraryIcon } from '../../shared/constants/wedding-info';
+import { MODEL_01_INFO } from '../../constants/copy/m01.constant';
+import { MODEL_01_IDENTITY } from '../../constants/identity/m01.constant';
+import { ItineraryIcon } from '../../shared/constants/identity/wedding.constant';
 
 @Component({
   selector: 'app-m01-itinerary',
@@ -18,6 +19,7 @@ import { ItineraryIcon } from '../../shared/constants/wedding-info';
 })
 export class M01ItineraryComponent {
   readonly copy = MODEL_01_INFO.itinerary;
+  readonly items = MODEL_01_IDENTITY.itinerary;
   readonly icons: Record<ItineraryIcon, IconSvgObject> = {
     church: ChurchIcon,
     door: DoorOpenIcon,
