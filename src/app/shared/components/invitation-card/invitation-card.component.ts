@@ -3,8 +3,8 @@ import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { ChevronDownIcon, ExternalLinkIcon, HeartIcon } from '@hugeicons/core-free-icons';
-import { INVITATION_MESSAGES } from '../../constants/invitation-messages';
-import { INVITATION_QUERY } from '../../constants/invitation-url';
+import { PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE } from '../../constants/navigation/app-routes.constant';
+import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
 
 @Component({
   selector: 'app-invitation-card',
@@ -15,7 +15,7 @@ import { INVITATION_QUERY } from '../../constants/invitation-url';
 })
 export class InvitationCardComponent implements OnChanges {
   @Input() invitationUrl = '';
-  readonly copy = INVITATION_MESSAGES.preview;
+  readonly copy = EXPIRED_INVITATION_COPY;
   readonly heartIcon = HeartIcon;
   readonly chevronIcon = ChevronDownIcon;
   readonly linkIcon = ExternalLinkIcon;
@@ -55,11 +55,11 @@ export class InvitationCardComponent implements OnChanges {
 
     try {
       const parsed = new URL(url, window.location.origin);
-      parsed.searchParams.set(INVITATION_QUERY.preview, INVITATION_QUERY.previewOn);
+      parsed.searchParams.set(PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE);
       return parsed.toString();
     } catch {
       const separator = url.includes('?') ? '&' : '?';
-      return `${url}${separator}${INVITATION_QUERY.preview}=${INVITATION_QUERY.previewOn}`;
+      return `${url}${separator}${PREVIEW_QUERY_PARAM}=${PREVIEW_QUERY_VALUE}`;
     }
   }
 }

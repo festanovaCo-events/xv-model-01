@@ -7,7 +7,8 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { WEDDING_INFO } from '../../../../constants/wedding-info';
+import { ENTRANCE_COPY } from '../../../../constants/copy/entrance.constant';
+import { WEDDING_INFO } from '../../../../constants/identity/wedding.constant';
 import { LetterPhase, NudgeState } from '../../../../interfaces/entrance-letter.interface';
 
 @Component({
@@ -49,7 +50,7 @@ export class EntranceLetterComponent {
 
   phase: LetterPhase = 'sealed';
   nudge: NudgeState = 'idle';
-  readonly copy = WEDDING_INFO.welcome;
+  readonly copy = ENTRANCE_COPY;
   readonly dateLabel = WEDDING_INFO.dates.bannerDate;
   readonly reduceMotion =
     typeof window !== 'undefined' &&
